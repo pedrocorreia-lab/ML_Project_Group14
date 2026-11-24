@@ -1,0 +1,10 @@
+# Competition data and course handouts are not redistributed
+data/*.csv
+docs/*.pdf
+
+# Local tooling
+.claude/
+.ipynb_checkpoints/
+__pycache__/
+PROMPT_INICIAL.md
+CLAUDE.md

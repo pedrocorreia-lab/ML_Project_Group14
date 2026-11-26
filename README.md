@@ -21,14 +21,15 @@ pip install numpy pandas scipy scikit-learn matplotlib seaborn jupyter
 jupyter nbconvert --to notebook --execute Project_Group14.ipynb
 ```
 
-Runs in about 5 minutes on a laptop (hyperparameter searches are commented out; their results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested with Python 3.10 and scikit-learn 1.6.
+Runs in about 6 minutes on a laptop (the final grid search is commented out; its results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested with Python 3.10 and scikit-learn 1.6.
 
 ## Approach
 
-- **Preprocessing:** fixed cleaning rules (placeholders, impossible values, inconsistent derived mean, empty rows), two engineered features, and a scikit-learn `Pipeline` (imputation, rare/unseen-level grouping, one-hot, `log1p`, min-max) refitted inside every split.
-- **Feature selection:** filter (relevance + redundancy), wrapper (RFE) and embedded (L1) compared on 20 paired splits; L1 used for the linear model.
-- **Models:** logistic regression, decision tree, KNN, naive Bayes, SVM, MLP, random forest, extra trees and gradient boosting compared on the same 5 folds; the top five tuned with randomized search and combined by soft voting.
-- **Open-ended section:** random vs customer-grouped vs temporal validation (how optimistic is random CV, does the model ranking or the threshold change) and an ablation study by group of variables.
-- **Result:** out-of-fold F1 0.763 / ROC-AUC 0.797 (baseline "always 1": F1 0.717). Final submission: `submissions/Version08.csv`.
+- **Assessment design** (model-selection workflow of the practical classes, weeks 5–6): the most recent 20% of the purchases are a holdout scored once at the end; a 90-day gap separates it from the development rows; every decision is taken on five expanding-window temporal folds with the same gap. Random and customer-grouped folds appear only as contrasts.
+- **Preprocessing:** fixed cleaning rules (placeholders, impossible values, inconsistent derived mean, empty rows), two engineered features, and a scikit-learn `Pipeline` (imputation, rare/unseen-level grouping, one-hot, `log1p`, min-max) refitted inside every fold. Imputers, scalers, capping and `clientes.csv` are compared on the temporal folds.
+- **Feature selection:** filter, wrapper (RFE), embedded (L1), combinations of the three families and PCA.
+- **Models:** twelve algorithms covered in class (logistic regression, naive Bayes, LDA, KNN, decision tree, bagging, random forest, AdaBoost, gradient boosting, histogram gradient boosting, MLP, SVM), one setting at a time; four finalists tuned by grid search and estimated with nested cross-validation; voting, stacking and blending compared.
+- **Open-ended section:** which validation design best predicted the holdout, whether it would change the chosen model, and an ablation study by group of variables.
+- **Result:** soft voting of SVM, random forest, logistic regression and LDA, threshold 0.43: F1 0.745 on the temporal folds and F1 0.781 / AUC 0.802 on the holdout (always predicting a repeat: 0.753). Submission: `submissions/ML_Group14_Version31.csv`.
 
 Only scikit-learn models are used (no AutoML, no external boosting libraries).

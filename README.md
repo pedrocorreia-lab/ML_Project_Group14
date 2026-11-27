@@ -21,7 +21,7 @@ pip install numpy pandas scipy scikit-learn matplotlib seaborn jupyter
 jupyter nbconvert --to notebook --execute Project_Group14.ipynb
 ```
 
-Runs in about 6 minutes on a laptop (the final grid search is commented out; its results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested with Python 3.10 and scikit-learn 1.6.
+Runs in 6–13 minutes on a laptop (the final grid search is commented out; its results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested with Python 3.10 and scikit-learn 1.6.
 
 ## Approach
 
@@ -30,6 +30,6 @@ Runs in about 6 minutes on a laptop (the final grid search is commented out; its
 - **Feature selection:** filter, wrapper (RFE), embedded (L1), combinations of the three families and PCA.
 - **Models:** twelve algorithms covered in class (logistic regression, naive Bayes, LDA, KNN, decision tree, bagging, random forest, AdaBoost, gradient boosting, histogram gradient boosting, MLP, SVM), one setting at a time; four finalists tuned by grid search and estimated with nested cross-validation; voting, stacking and blending compared.
 - **Open-ended section:** which validation design best predicted the holdout, whether it would change the chosen model, and an ablation study by group of variables.
-- **Result:** soft voting of SVM, random forest, logistic regression and LDA, threshold 0.43: F1 0.745 on the temporal folds and F1 0.781 / AUC 0.802 on the holdout (always predicting a repeat: 0.753). Submission: `submissions/ML_Group14_Version31.csv`.
+- **Result:** finalists within the noise on the temporal folds (F1 0.742–0.746); the soft-voting ensemble chosen by the folds scores F1 0.781 / AUC 0.802 on the holdout (always predicting a repeat: 0.753). The random forest was best on both later-period checks (holdout F1 0.783, Kaggle public F1 0.802) and is the deployed model: `submissions/ML_Group14_Version33.csv`. All eight candidate files (V31–V38) are written by the notebook.
 
 Only scikit-learn models are used (no AutoML, no external boosting libraries).

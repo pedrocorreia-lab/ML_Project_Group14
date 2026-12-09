@@ -6,6 +6,8 @@ Machine Learning 2026/2027, NOVA IMS. Group 14: Ana Patrícia Gil (20260624), Jo
 
 ## Repository
 
+Public repository: https://github.com/pedrocorreia-lab/ML_Project_Group14
+
 ```
 Project_Group14.ipynb   final notebook (sections I–V), runs top to bottom
 data/                   put the Kaggle files here (train.csv, test.csv, clientes.csv, sample_submission.csv); not included

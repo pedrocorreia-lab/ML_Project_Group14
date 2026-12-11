@@ -23,7 +23,7 @@ pip install numpy pandas scipy scikit-learn matplotlib seaborn jupyter
 jupyter nbconvert --to notebook --execute Project_Group14.ipynb
 ```
 
-Runs in 6–13 minutes on a laptop (the final grid search is commented out; its results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested in the course environment (`environment.yml` of the practicals: Python 3.13, scikit-learn 1.9, pandas 3.0).
+Runs in about 15 minutes on a laptop (the final grid search is commented out; its results are written in the notebook). `RANDOM_STATE = 42` everywhere. Tested in the course environment (`environment.yml` of the practicals: Python 3.13, scikit-learn 1.9, pandas 3.0).
 
 ## Approach
 

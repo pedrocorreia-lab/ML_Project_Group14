@@ -35,3 +35,7 @@ Runs in about 15 minutes on a laptop (the final grid search is commented out; it
 - **Result:** finalists within the noise on the temporal folds (F1 0.742–0.746); the soft-voting ensemble chosen by the folds scores F1 0.781 / AUC 0.802 on the holdout (always predicting a repeat: 0.753). The random forest was best on both later-period checks (holdout F1 0.783, Kaggle public F1 0.802) and is the deployed model: `submissions/ML_Group14_Version33.csv`. All eight candidate files (V31–V38) are written by the notebook.
 
 Only scikit-learn models are used (no AutoML, no external boosting libraries).
+
+## Use of AI assistance
+
+An AI coding assistant (Claude, by Anthropic) was used during the project to help write and review code, run the notebook, and edit the text. This is also recorded in the commit history (`Co-Authored-By` lines). The group decided on the problem framing, the assessment design, the methods and the final model, checked the results, and can explain every step of the notebook. The assistant is not cited as a source: all methodological choices follow the course materials.

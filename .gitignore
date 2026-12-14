@@ -8,3 +8,10 @@ docs/*.pdf
 __pycache__/
 PROMPT_INICIAL.md
 CLAUDE.md
+
+# Internal group notes (not part of the submission)
+NOTES_course_reference.md
+docs/discussion_guide.md
+
+# Submission archive (built from the committed notebook)
+Group_14_notebook.zip
